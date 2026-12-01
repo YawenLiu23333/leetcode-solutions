@@ -1,6 +1,6 @@
 class Solution:
     def fib(self, n: int) -> int:
-        
+        @cache
         def dfs(i):
             if i == 0:
                 return 0

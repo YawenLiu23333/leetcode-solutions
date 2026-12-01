@@ -3,13 +3,18 @@ class Solution:
         
         @cache
         def dfs(i):
-            if i >= len(cost):
-                return 0
+            if i == len(cost):
+                return min(dfs(i -1), dfs(i -2))
 
-            take = cost[i] + dfs(i + 1)
-            skip = cost[i] + dfs(i + 2)
+            if i == 0:
+                return cost[0]
 
-            return min(take, skip)
+            if i == 1:
+                return cost[1]
 
-        return min(dfs(0), dfs(1))
-            
+            take1 = cost[i] + dfs(i - 1)
+            take2 = cost[i] + dfs(i - 2)
+
+            return min(take1, take2)
+
+        return dfs(len(cost))

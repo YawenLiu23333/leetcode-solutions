@@ -1,13 +1,12 @@
 class Solution:
     def rob(self, nums: list[int]) -> int:
-        @cache
-        def dfs(i):
-            if i >= len(nums):
-                return 0
+        prev2, prev1 = 0, 0
 
-            take = nums[i] + dfs(i + 2)
-            skip = dfs(i + 1)
+        for i in range(len(nums)):
+            cur = max(prev2 + nums[i], prev1)
+            prev2 = prev1
+            prev1 = cur
 
-            return max(take, skip)
+        return cur
 
-        return dfs(0)
+            

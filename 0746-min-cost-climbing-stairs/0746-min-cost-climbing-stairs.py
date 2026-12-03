@@ -1,17 +1,11 @@
 class Solution:
     def minCostClimbingStairs(self, cost: list[int]) -> int:
+        prev2, prev1 = cost[0], cost[1]
 
-        @cache
-        def dfs(i):
-            if i == 0:
-                return cost[0]
+        for i in range(2, len(cost)):
+            
+            cur = min(prev2, prev1) + cost[i]
+            prev2 = prev1
+            prev1 = cur
 
-            if i == 1:
-                return cost[1]
-
-            take1 = cost[i] + dfs(i - 1)
-            take2 = cost[i] + dfs(i - 2)
-
-            return min(take1, take2)
-
-        return min(dfs(len(cost) -1), dfs(len(cost) -2))
+        return min(prev1, prev2)

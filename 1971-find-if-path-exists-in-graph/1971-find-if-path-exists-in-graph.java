@@ -17,11 +17,12 @@ class Solution {
 
         while(!stack.isEmpty()){
             int temp = stack.pop();
-       
-            for(int z: map.getOrDefault(temp, Collections.emptyList())){
-                if(z == destination){
+            if(temp == destination){
                 return true;
                 }
+       
+            for(int z: map.getOrDefault(temp, Collections.emptyList())){
+
                 if(!seen.contains(z)){
                     seen.add(z);
                     stack.push(z);

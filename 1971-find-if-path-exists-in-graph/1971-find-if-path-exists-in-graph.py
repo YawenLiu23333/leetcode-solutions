@@ -1,22 +1,25 @@
 class Solution:
     def validPath(self, n: int, edges: list[list[int]], source: int, destination: int) -> bool:
-        graph = defaultdict(list)
-        for a,b in edges:
-            graph[a].append(b)
-            graph[b].append(a)
+        
+        seen = set()
+        edge_map = defaultdict(list)
+        for u, v in edges:
+            edge_map[u].append(v)
+            edge_map[v].append(u)
 
-        def dfs(current, target, visited):
-            if current in visited:
-                return False
-            
-            visited.add(current)
-
-            if current == target:
+        def dfs(i):
+            seen.add(i)
+            if i == destination:
                 return True
+            
+            for j in edge_map[i]:
+                if j not in seen:
+                    if dfs(j):
+                        return True
 
-            for nei in graph[current]:
-                result = dfs(nei, target, visited)
-                if result:
-                    return True
             return False
-        return dfs(source, destination, set())
+            
+
+        return dfs(source)
+
+

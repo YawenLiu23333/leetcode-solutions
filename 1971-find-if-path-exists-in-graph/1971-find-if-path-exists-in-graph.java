@@ -7,27 +7,26 @@ class Solution {
         }
 
         Set<Integer> seen = new HashSet<>();
+        Stack<Integer> stack = new Stack<>();
 
-        return dfs(source, destination, seen, map);
-    }
-
-    public boolean dfs(int i, int destination, Set<Integer> seen, Map<Integer, List<Integer>> map){
-
-        seen.add(i);
-
-        if(i == destination){
+        if(source == destination){
             return true;
         }
+        seen.add(source);
+        stack.push(source);
 
-        if(!map.containsKey(i)){
-            return false;
-        }
-
-        for(int j: map.get(i)){
-            if(!seen.contains(j)){
-                if(dfs(j, destination, seen, map)){
-                    return true;
+        while(!stack.isEmpty()){
+            int temp = stack.pop();
+       
+            for(int z: map.getOrDefault(temp, Collections.emptyList())){
+                if(z == destination){
+                return true;
                 }
+                if(!seen.contains(z)){
+                    seen.add(z);
+                    stack.push(z);
+                }
+                
             }
         }
         return false;

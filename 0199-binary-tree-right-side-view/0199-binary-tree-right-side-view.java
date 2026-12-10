@@ -16,21 +16,28 @@
 class Solution {
     public List<Integer> rightSideView(TreeNode root) {
         List<Integer> res = new ArrayList<>();
-        dfs(root, 0, res);
+        Queue<TreeNode> q = new ArrayDeque<>();
+        if(root != null){
+            q.offer(root);
+
+            while(!q.isEmpty()){
+                int size = q.size();
+                for(int i =0; i < size; i ++){
+                    TreeNode node = q.poll();
+                    if(i == 0){
+                        res.add(node.val);
+                    }
+                    if(node.right != null){
+                        q.offer(node.right);
+                        } 
+                    if (node.left != null){
+                        q.offer(node.left);
+                        }
+                    }
+                
+            }
+        }
+
         return res;
-    }
-
-    public void dfs(TreeNode root, int level, List<Integer> res){
-        if(root == null){
-            return;
-        }
-
-        if(level == res.size()){
-            res.add(root.val);
-        }
-
-        dfs(root.right, level +1, res);
-        dfs(root.left, level +1, res);
-
     }
 }

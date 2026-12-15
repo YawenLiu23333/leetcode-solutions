@@ -23,7 +23,7 @@ class Trie:
             else:
                 return False
 
-        return True if node.isWord else False
+        return node.isWord 
 
     def startsWith(self, prefix: str) -> bool:
         node = self.root

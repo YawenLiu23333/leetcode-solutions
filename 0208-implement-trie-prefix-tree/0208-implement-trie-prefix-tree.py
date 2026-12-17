@@ -4,9 +4,10 @@ class TrieNode:
         self.isWord = False
 
 class Trie:
+
     def __init__(self):
         self.root = TrieNode()
-
+        
     def insert(self, word: str) -> None:
         node = self.root
         for c in word:
@@ -18,21 +19,17 @@ class Trie:
     def search(self, word: str) -> bool:
         node = self.root
         for c in word:
-            if c in node.children:
-                node = node.children[c]
-            else:
+            if c not in node.children:
                 return False
-
-        return node.isWord 
+            node = node.children[c]
+        return node.isWord
 
     def startsWith(self, prefix: str) -> bool:
         node = self.root
         for c in prefix:
-            if c in node.children:
-                node = node.children[c]
-            else:
+            if c not in node.children:
                 return False
-
+            node = node.children[c]
         return True
         
 
